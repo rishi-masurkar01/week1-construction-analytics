@@ -1,0 +1,953 @@
+{
+  "author": "Krishna M",
+  "generated_at": "2026-11-27 07:01:03",
+  "acquisition": {
+    "nyc_capital_projects": {
+      "raw_filename": "nyc_capital_projects_raw.csv",
+      "source_url": "https://data.cityofnewyork.us/api/views/fb86-vt7u/rows.csv?accessType=DOWNLOAD",
+      "portal_url": "https://data.cityofnewyork.us/City-Government/Capital-Projects-Dashboard-Citywide-Budget-and-Sch/fb86-vt7u",
+      "download_date": "2026-11-27",
+      "file_size_bytes": 17241550,
+      "file_size_mb": 16.44,
+      "format": "CSV",
+      "access_method": "Direct HTTP GET (Socrata Open Data CSV Export)"
+    },
+    "seattle_building_permits": {
+      "raw_filename": "seattle_building_permits_raw.csv",
+      "source_url": "https://data.seattle.gov/resource/76t5-zqzr.csv?$where=applieddate>='2023-01-01T00:00:00'&$order=applieddate%20DESC&$limit=20000",
+      "portal_url": "https://data.seattle.gov/Built-Environment/Building-Permits/76t5-zqzr",
+      "download_date": "2026-11-27",
+      "file_size_bytes": 12549105,
+      "file_size_mb": 11.97,
+      "format": "CSV",
+      "access_method": "Direct HTTP GET (Socrata SODA API CSV Query, 20,000 recent records)"
+    }
+  },
+  "nyc_before": {
+    "dataset": "NYC Capital Projects (Raw)",
+    "rows": 56525,
+    "columns": 27,
+    "total_cells": 1526175,
+    "missing_cells": 493830,
+    "missing_pct": 32.36,
+    "exact_duplicates": 0,
+    "dtype_counts": {
+      "object": 22,
+      "float64": 4,
+      "int64": 1
+    },
+    "top_missing_cols": [
+      {
+        "column": "Actual Construction End",
+        "dtype": "object",
+        "missing_count": 50499,
+        "missing_pct": 89.34,
+        "n_unique": 907
+      },
+      {
+        "column": "Actual Construction Procurement End",
+        "dtype": "object",
+        "missing_count": 43450,
+        "missing_pct": 76.87,
+        "n_unique": 1259
+      },
+      {
+        "column": "Actual Construction Start",
+        "dtype": "object",
+        "missing_count": 43375,
+        "missing_pct": 76.74,
+        "n_unique": 1015
+      },
+      {
+        "column": "Actual Construction Procurement Start",
+        "dtype": "object",
+        "missing_count": 39484,
+        "missing_pct": 69.85,
+        "n_unique": 1409
+      },
+      {
+        "column": "Actual Design End",
+        "dtype": "object",
+        "missing_count": 38919,
+        "missing_pct": 68.85,
+        "n_unique": 1478
+      },
+      {
+        "column": "Current Phase Start",
+        "dtype": "object",
+        "missing_count": 38327,
+        "missing_pct": 67.81,
+        "n_unique": 1516
+      },
+      {
+        "column": "Forecast Current Phase End",
+        "dtype": "object",
+        "missing_count": 36731,
+        "missing_pct": 64.98,
+        "n_unique": 1682
+      },
+      {
+        "column": "Forecast Completion",
+        "dtype": "object",
+        "missing_count": 33547,
+        "missing_pct": 59.35,
+        "n_unique": 2763
+      },
+      {
+        "column": "Actual Design Start",
+        "dtype": "object",
+        "missing_count": 32720,
+        "missing_pct": 57.89,
+        "n_unique": 1817
+      },
+      {
+        "column": "Agency Project Description",
+        "dtype": "object",
+        "missing_count": 27759,
+        "missing_pct": 49.11,
+        "n_unique": 3532
+      }
+    ]
+  },
+  "nyc_after": {
+    "dataset": "NYC Capital Projects (Cleaned)",
+    "rows": 56525,
+    "columns": 49,
+    "total_cells": 2769725,
+    "missing_cells": 554937,
+    "missing_pct": 20.04,
+    "exact_duplicates": 0,
+    "dtype_counts": {
+      "string": 15,
+      "datetime64[ns]": 12,
+      "bool": 10,
+      "float64": 7,
+      "Int64": 3,
+      "int64": 1,
+      "boolean": 1
+    },
+    "top_missing_cols": [
+      {
+        "column": "construction_duration_days",
+        "dtype": "float64",
+        "missing_count": 50622,
+        "missing_pct": 89.56,
+        "n_unique": 711
+      },
+      {
+        "column": "actual_construction_end",
+        "dtype": "datetime64[ns]",
+        "missing_count": 50499,
+        "missing_pct": 89.34,
+        "n_unique": 907
+      },
+      {
+        "column": "actual_construction_procurement_end",
+        "dtype": "datetime64[ns]",
+        "missing_count": 43450,
+        "missing_pct": 76.87,
+        "n_unique": 1259
+      },
+      {
+        "column": "actual_construction_start",
+        "dtype": "datetime64[ns]",
+        "missing_count": 43375,
+        "missing_pct": 76.74,
+        "n_unique": 1015
+      },
+      {
+        "column": "actual_construction_procurement_start",
+        "dtype": "datetime64[ns]",
+        "missing_count": 39484,
+        "missing_pct": 69.85,
+        "n_unique": 1409
+      },
+      {
+        "column": "design_duration_days",
+        "dtype": "float64",
+        "missing_count": 39013,
+        "missing_pct": 69.02,
+        "n_unique": 1370
+      },
+      {
+        "column": "actual_design_end",
+        "dtype": "datetime64[ns]",
+        "missing_count": 38919,
+        "missing_pct": 68.85,
+        "n_unique": 1478
+      },
+      {
+        "column": "current_phase_start",
+        "dtype": "datetime64[ns]",
+        "missing_count": 38327,
+        "missing_pct": 67.81,
+        "n_unique": 1516
+      },
+      {
+        "column": "forecast_current_phase_end",
+        "dtype": "datetime64[ns]",
+        "missing_count": 36731,
+        "missing_pct": 64.98,
+        "n_unique": 1682
+      },
+      {
+        "column": "forecast_completion",
+        "dtype": "datetime64[ns]",
+        "missing_count": 33548,
+        "missing_pct": 59.35,
+        "n_unique": 2762
+      }
+    ]
+  },
+  "nyc_audit": {
+    "original_columns": [
+      "reporting_period",
+      "managing_agency",
+      "sponsor_agency",
+      "pid",
+      "fms_id",
+      "total_budget",
+      "spend_to_date",
+      "spend_to_date_pct",
+      "fms_project_name",
+      "agency_project_name",
+      "agency_project_description",
+      "current_phase",
+      "current_phase_start",
+      "forecast_current_phase_end",
+      "forecast_completion",
+      "actual_design_start",
+      "actual_design_end",
+      "actual_construction_procurement_start",
+      "actual_construction_procurement_end",
+      "actual_construction_start",
+      "actual_construction_end",
+      "borough",
+      "community_board",
+      "budget_line",
+      "ten_year_plan_category",
+      "agency_data_date",
+      "fms_data_date"
+    ],
+    "exact_full_duplicates_before": 0,
+    "unique_fms_ids_before": 8171,
+    "repeated_period_fms_before": 1660,
+    "repeated_period_fms_pid_before": 122,
+    "exact_business_duplicates_before": 0,
+    "duplicates_removed": 0,
+    "string_date_columns_converted": 11,
+    "malformed_date_values_coerced_to_nat": 1,
+    "negative_budget_count": 1,
+    "zero_budget_count": 499,
+    "over_budget_records": 322,
+    "placeholder_rates_pct": {
+      "sponsor_agency_not_reported_pct": 46.75,
+      "borough_not_reported_pct": 0.8
+    },
+    "raw_phase_unique": 60,
+    "clean_phase_unique": 57,
+    "macro_phase_unique": 8,
+    "negative_construction_duration_count": 12,
+    "negative_design_duration_raw_count": 74,
+    "pre1980_design_date_count": 5,
+    "negative_design_duration_post_pre1980_count": 71,
+    "unique_rows_with_design_date_anomaly": 76,
+    "unique_rows_with_budget_or_const_anomaly": 13,
+    "unique_rows_with_budget_or_date_anomaly": 89,
+    "total_budget_outliers_longitudinal": {
+      "n_valid": 56524,
+      "min": 0.0,
+      "q1": 1200000.0,
+      "median": 4598524.21,
+      "mean": 32620675.43,
+      "q3": 16027197.79,
+      "max": 6798526000.0,
+      "std": 193335108.89,
+      "iqr": 14827197.79,
+      "lower_iqr_fence": -21040796.68,
+      "upper_iqr_fence": 38267994.47,
+      "iqr_outlier_count": 6431,
+      "iqr_outlier_pct": 11.38,
+      "zscore_gt3_count": 413,
+      "zscore_gt3_pct": 0.73
+    },
+    "construction_duration_outliers": {
+      "n_valid": 5903,
+      "min": 0.0,
+      "q1": 360.0,
+      "median": 544.0,
+      "mean": 709.66,
+      "q3": 924.0,
+      "max": 3805.0,
+      "std": 533.06,
+      "iqr": 564.0,
+      "lower_iqr_fence": -486.0,
+      "upper_iqr_fence": 1770.0,
+      "iqr_outlier_count": 284,
+      "iqr_outlier_pct": 4.81,
+      "zscore_gt3_count": 110,
+      "zscore_gt3_pct": 1.86
+    },
+    "design_duration_outliers": {
+      "n_valid": 17512,
+      "min": 0.0,
+      "q1": 273.0,
+      "median": 573.0,
+      "mean": 837.44,
+      "q3": 1180.0,
+      "max": 8267.0,
+      "std": 819.84,
+      "iqr": 907.0,
+      "lower_iqr_fence": -1087.5,
+      "upper_iqr_fence": 2540.5,
+      "iqr_outlier_count": 696,
+      "iqr_outlier_pct": 3.97,
+      "zscore_gt3_count": 248,
+      "zscore_gt3_pct": 1.42
+    },
+    "same_cols_missing_cells_after": 464801,
+    "same_cols_missing_pct_after": 30.46
+  },
+  "seattle_before": {
+    "dataset": "Seattle Building Permits (Raw)",
+    "rows": 20000,
+    "columns": 41,
+    "total_cells": 820000,
+    "missing_cells": 237562,
+    "missing_pct": 28.97,
+    "exact_duplicates": 0,
+    "dtype_counts": {
+      "object": 26,
+      "float64": 14,
+      "int64": 1
+    },
+    "top_missing_cols": [
+      {
+        "column": "contractorcompanyname",
+        "dtype": "object",
+        "missing_count": 19630,
+        "missing_pct": 98.15,
+        "n_unique": 299
+      },
+      {
+        "column": "parentpermitnum",
+        "dtype": "object",
+        "missing_count": 19574,
+        "missing_pct": 97.87,
+        "n_unique": 375
+      },
+      {
+        "column": "relatedmup",
+        "dtype": "object",
+        "missing_count": 19461,
+        "missing_pct": 97.3,
+        "n_unique": 426
+      },
+      {
+        "column": "daysissuepermitcity",
+        "dtype": "float64",
+        "missing_count": 18541,
+        "missing_pct": 92.7,
+        "n_unique": 205
+      },
+      {
+        "column": "development_site",
+        "dtype": "object",
+        "missing_count": 18410,
+        "missing_pct": 92.05,
+        "n_unique": 1300
+      },
+      {
+        "column": "dwellingunittype",
+        "dtype": "object",
+        "missing_count": 18027,
+        "missing_pct": 90.14,
+        "n_unique": 14
+      },
+      {
+        "column": "zoning",
+        "dtype": "object",
+        "missing_count": 18025,
+        "missing_pct": 90.12,
+        "n_unique": 25
+      },
+      {
+        "column": "standardplan",
+        "dtype": "float64",
+        "missing_count": 18025,
+        "missing_pct": 90.12,
+        "n_unique": 2
+      },
+      {
+        "column": "completeddate",
+        "dtype": "object",
+        "missing_count": 10446,
+        "missing_pct": 52.23,
+        "n_unique": 812
+      },
+      {
+        "column": "totaldaysplanreview",
+        "dtype": "float64",
+        "missing_count": 8505,
+        "missing_pct": 42.52,
+        "n_unique": 602
+      }
+    ]
+  },
+  "seattle_after": {
+    "dataset": "Seattle Building Permits (Cleaned)",
+    "rows": 20000,
+    "columns": 63,
+    "total_cells": 1260000,
+    "missing_cells": 237572,
+    "missing_pct": 18.85,
+    "exact_duplicates": 0,
+    "dtype_counts": {
+      "string": 14,
+      "float64": 13,
+      "bool": 12,
+      "Int64": 8,
+      "object": 8,
+      "datetime64[ns]": 7,
+      "int64": 1
+    },
+    "top_missing_cols": [
+      {
+        "column": "parentpermitnum",
+        "dtype": "object",
+        "missing_count": 19574,
+        "missing_pct": 97.87,
+        "n_unique": 375
+      },
+      {
+        "column": "relatedmup",
+        "dtype": "object",
+        "missing_count": 19461,
+        "missing_pct": 97.3,
+        "n_unique": 426
+      },
+      {
+        "column": "daysissuepermitcity",
+        "dtype": "float64",
+        "missing_count": 18541,
+        "missing_pct": 92.7,
+        "n_unique": 205
+      },
+      {
+        "column": "development_site",
+        "dtype": "object",
+        "missing_count": 18410,
+        "missing_pct": 92.05,
+        "n_unique": 1300
+      },
+      {
+        "column": "dwellingunittype",
+        "dtype": "object",
+        "missing_count": 18027,
+        "missing_pct": 90.14,
+        "n_unique": 14
+      },
+      {
+        "column": "zoning",
+        "dtype": "object",
+        "missing_count": 18025,
+        "missing_pct": 90.12,
+        "n_unique": 25
+      },
+      {
+        "column": "standardplan",
+        "dtype": "float64",
+        "missing_count": 18025,
+        "missing_pct": 90.12,
+        "n_unique": 2
+      },
+      {
+        "column": "construction_duration_days",
+        "dtype": "float64",
+        "missing_count": 10447,
+        "missing_pct": 52.24,
+        "n_unique": 760
+      },
+      {
+        "column": "total_cycle_days",
+        "dtype": "float64",
+        "missing_count": 10447,
+        "missing_pct": 52.24,
+        "n_unique": 922
+      },
+      {
+        "column": "completeddate",
+        "dtype": "datetime64[ns]",
+        "missing_count": 10446,
+        "missing_pct": 52.23,
+        "n_unique": 812
+      }
+    ]
+  },
+  "seattle_audit": {
+    "original_columns": [
+      "permitnum",
+      "permitclass",
+      "permitclassmapped",
+      "permittypemapped",
+      "permittypedesc",
+      "description",
+      "housingunits",
+      "housingunitsremoved",
+      "housingunitsadded",
+      "estprojectcost",
+      "applieddate",
+      "issueddate",
+      "expiresdate",
+      "completeddate",
+      "statuscurrent",
+      "relatedmup",
+      "originaladdress1",
+      "originalcity",
+      "originalstate",
+      "originalzip",
+      "contractorcompanyname",
+      "link",
+      "latitude",
+      "longitude",
+      "location1",
+      "totaldaysplanreview",
+      "daysinitialplanreview",
+      "daysplanreviewcity",
+      "daysoutcorrections",
+      "numberreviewcycles",
+      "initialreviewcompletedate",
+      "planreviewcompletedate",
+      "daysissuepermitcity",
+      "readytoissuedate",
+      "zoning",
+      "dwellingunittype",
+      "standardplan",
+      "dependentbuilding",
+      "parentpermitnum",
+      "housingcategory",
+      "development_site"
+    ],
+    "exact_full_duplicates_before": 0,
+    "duplicate_permitnum_before": 0,
+    "duplicates_removed": 0,
+    "string_date_columns_converted": 7,
+    "malformed_date_values_coerced_to_nat": 0,
+    "city_variants_before": {
+      "SEATTLE": 18593,
+      "nan": 1397,
+      "Seattle": 9,
+      "SEATTTLE": 1
+    },
+    "city_variants_before_count": 3,
+    "seattle_typo_or_casing_rows": 534,
+    "city_variants_after": {
+      "SEATTLE": 20000
+    },
+    "placeholder_rates_pct": {
+      "contractor_not_recorded_pct": 98.15,
+      "contractor_missing_count": 19630,
+      "city_inferred_seattle_pct": 6.98,
+      "state_inferred_wa_pct": 6.69,
+      "state_missing_count": 1338
+    },
+    "housing_unit_records_with_data": 12536,
+    "housing_unit_records_missing_data": 7464,
+    "negative_plan_review_days": 19,
+    "negative_processing_days": 1,
+    "negative_construction_days": 1,
+    "negative_total_cycle_days": 1,
+    "unique_rows_with_duration_anomaly": 21,
+    "zero_cost_permits": 226,
+    "estprojectcost_positive_outliers": {
+      "n_valid": 19774,
+      "min": 0.34,
+      "q1": 30000.0,
+      "median": 126000.0,
+      "mean": 929043.17,
+      "q3": 375000.0,
+      "max": 321030935.0,
+      "std": 7041993.7,
+      "iqr": 345000.0,
+      "lower_iqr_fence": -487500.0,
+      "upper_iqr_fence": 892500.0,
+      "iqr_outlier_count": 1517,
+      "iqr_outlier_pct": 7.67,
+      "zscore_gt3_count": 189,
+      "zscore_gt3_pct": 0.96
+    },
+    "processing_days_outliers": {
+      "n_valid": 16774,
+      "min": 0.0,
+      "q1": 5.0,
+      "median": 47.0,
+      "mean": 87.59,
+      "q3": 126.0,
+      "max": 1084.0,
+      "std": 117.64,
+      "iqr": 121.0,
+      "lower_iqr_fence": -176.5,
+      "upper_iqr_fence": 307.5,
+      "iqr_outlier_count": 839,
+      "iqr_outlier_pct": 5.0,
+      "zscore_gt3_count": 335,
+      "zscore_gt3_pct": 2.0
+    },
+    "construction_days_outliers": {
+      "n_valid": 9553,
+      "min": 0.0,
+      "q1": 95.0,
+      "median": 192.0,
+      "mean": 234.21,
+      "q3": 342.0,
+      "max": 1099.0,
+      "std": 178.21,
+      "iqr": 247.0,
+      "lower_iqr_fence": -275.5,
+      "upper_iqr_fence": 712.5,
+      "iqr_outlier_count": 121,
+      "iqr_outlier_pct": 1.27,
+      "zscore_gt3_count": 89,
+      "zscore_gt3_pct": 0.93
+    },
+    "same_cols_missing_cells_after": 205762,
+    "same_cols_missing_pct_after": 25.09
+  },
+  "preliminary_analysis": {
+    "nyc": {
+      "longitudinal_scope": {
+        "reporting_periods": [
+          202305,
+          202309,
+          202401,
+          202405,
+          202409,
+          202501,
+          202505,
+          202509,
+          202601,
+          202605
+        ],
+        "total_rows": 56525,
+        "unique_fms_ids_all_periods": 8171,
+        "period_project_counts": {
+          "202305": 5752,
+          "202309": 5667,
+          "202401": 5522,
+          "202405": 5686,
+          "202409": 5443,
+          "202501": 5612,
+          "202505": 5734,
+          "202509": 5579,
+          "202601": 5729,
+          "202605": 5801
+        },
+        "construction_duration_days_stats": {
+          "count": 5903,
+          "mean": 709.66,
+          "median": 544.0,
+          "mode": 364.0,
+          "std": 533.06,
+          "min": 0.0,
+          "q1": 360.0,
+          "q3": 924.0,
+          "max": 3805.0
+        },
+        "design_duration_days_stats": {
+          "count": 17512,
+          "mean": 837.44,
+          "median": 573.0,
+          "mode": 1757.0,
+          "std": 819.84,
+          "min": 0.0,
+          "q1": 273.0,
+          "q3": 1180.0,
+          "max": 8267.0
+        }
+      },
+      "latest_snapshot_scope": {
+        "latest_reporting_period": 202605,
+        "fms_reconciliation": {
+          "total_pid_rows": 5801,
+          "unique_fms_ids": 5608,
+          "additional_repeated_rows": 193,
+          "fms_groups_with_repeated_records": 110,
+          "repeated_groups_identical_budget": 71,
+          "repeated_groups_differing_budget": 39,
+          "multi_agency_fms_groups": 39,
+          "multi_agency_fms_max_budget_usd": 2445124849.95,
+          "ambiguous_borough_fms_groups_raw": 20,
+          "resolved_to_single_known_borough": 20,
+          "remaining_multi_borough_groups": 0,
+          "unadjusted_row_level_budget_usd": 207593826803.75,
+          "unadjusted_row_level_spend_usd": 53147319133.81,
+          "fms_min_budget_usd": 157890934140.24,
+          "fms_first_row_budget_usd": 159708757402.31,
+          "fms_max_budget_usd": 160126703348.02,
+          "fms_min_max_budget_spread_usd": 2235769207.78,
+          "fms_min_spend_usd": 42575986439.39,
+          "fms_first_row_spend_usd": 43646181244.71,
+          "fms_max_spend_usd": 43693019685.28,
+          "fms_min_max_spend_spread_usd": 1117033245.89,
+          "fms_max_budget_outliers": {
+            "n_valid": 5608,
+            "min": 0.0,
+            "q1": 1244255.4,
+            "median": 4950000.0,
+            "mean": 28553263.79,
+            "q3": 16972006.08,
+            "max": 4474638690.85,
+            "std": 158947082.3,
+            "iqr": 15727750.68,
+            "lower_iqr_fence": -22347370.61,
+            "upper_iqr_fence": 40563632.09,
+            "iqr_outlier_count": 665,
+            "iqr_outlier_pct": 11.86,
+            "zscore_gt3_count": 33,
+            "zscore_gt3_pct": 0.59
+          }
+        },
+        "fms_reconciled_budget_max_stats": {
+          "count": 5608,
+          "mean": 28553263.79,
+          "median": 4950000.0,
+          "mode": 0.0,
+          "std": 158947082.3,
+          "min": 0.0,
+          "q1": 1244255.4,
+          "q3": 16972006.08,
+          "max": 4474638690.85
+        },
+        "fms_reconciled_budget_min_stats": {
+          "count": 5608,
+          "mean": 28154588.83,
+          "median": 4842035.5,
+          "mode": 0.0,
+          "std": 158536462.61,
+          "min": 0.0,
+          "q1": 1200000.0,
+          "q3": 16558500.0,
+          "max": 4474638690.85
+        },
+        "pid_level_spend_pct_stats": {
+          "count": 5707,
+          "mean": 28.94,
+          "median": 4.65,
+          "mode": 0.0,
+          "std": 37.92,
+          "min": 0.0,
+          "q1": 0.0,
+          "q3": 67.18,
+          "max": 116.22
+        },
+        "latest_borough_fms_counts": {
+          "Manhattan": 1325,
+          "Brooklyn": 1197,
+          "Queens": 1160,
+          "Bronx": 790,
+          "Citywide": 723,
+          "Staten Island": 403,
+          "Not Reported": 10
+        },
+        "latest_borough_fms_max_budget_billions": {
+          "Citywide": 43.44,
+          "Brooklyn": 30.82,
+          "Manhattan": 29.04,
+          "Queens": 28.02,
+          "Bronx": 21.88,
+          "Staten Island": 6.9,
+          "Not Reported": 0.02
+        },
+        "latest_borough_fms_min_budget_billions": {
+          "Citywide": 43.01,
+          "Brooklyn": 29.74,
+          "Manhattan": 29.04,
+          "Queens": 27.75,
+          "Bronx": 21.59,
+          "Staten Island": 6.74,
+          "Not Reported": 0.02
+        },
+        "latest_borough_row_level_budget_billions": {
+          "Citywide": 63.32,
+          "Queens": 39.79,
+          "Brooklyn": 38.06,
+          "Manhattan": 33.91,
+          "Bronx": 25.45,
+          "Staten Island": 6.94,
+          "Not Reported": 0.11
+        },
+        "latest_macro_phase_counts": {
+          "Planning": 1169,
+          "Pending": 886,
+          "Construction": 841,
+          "Design": 782,
+          "Other / Administrative": 717,
+          "Close-Out": 689,
+          "Completed": 394,
+          "Procurement": 323
+        },
+        "latest_agency_top9_fms_max_billions": {
+          "DDC": 42.24,
+          "DEP": 38.32,
+          "DOT": 36.26,
+          "EDC": 15.12,
+          "DPR": 8.73,
+          "DCAS": 6.91,
+          "HHC": 4.21,
+          "Multi-Agency / Shared": 2.45,
+          "DSNY": 1.67
+        },
+        "latest_agency_top9_fms_min_billions": {
+          "DDC": 42.24,
+          "DEP": 38.32,
+          "DOT": 36.26,
+          "EDC": 15.12,
+          "DPR": 8.73,
+          "DCAS": 6.91,
+          "HHC": 4.21,
+          "DSNY": 1.67,
+          "CUNY": 0.96
+        },
+        "top3_single_agencies_share_of_max_pct": 73.0
+      }
+    },
+    "seattle": {
+      "extract_scope": "Recent 20,000-record API extract (applieddate 2023-08-16 to 2026-11-25)",
+      "total_permits": 20000,
+      "completed_permits_with_date": 9554,
+      "total_est_cost_usd": 18370899694.3,
+      "estprojectcost_all_stats": {
+        "count": 20000,
+        "mean": 918544.98,
+        "median": 123989.5,
+        "mode": 50000.0,
+        "std": 7002779.98,
+        "min": 0.0,
+        "q1": 30000.0,
+        "q3": 368941.0,
+        "max": 321030935.0
+      },
+      "estprojectcost_positive_stats": {
+        "count": 19774,
+        "mean": 929043.17,
+        "median": 126000.0,
+        "mode": 50000.0,
+        "std": 7041993.7,
+        "min": 0.34,
+        "q1": 30000.0,
+        "q3": 375000.0,
+        "max": 321030935.0
+      },
+      "permit_processing_days_stats": {
+        "count": 16774,
+        "mean": 87.59,
+        "median": 47.0,
+        "mode": 0.0,
+        "std": 117.64,
+        "min": 0.0,
+        "q1": 5.0,
+        "q3": 126.0,
+        "max": 1084.0
+      },
+      "construction_duration_days_stats": {
+        "count": 9553,
+        "mean": 234.21,
+        "median": 192.0,
+        "mode": 0.0,
+        "std": 178.21,
+        "min": 0.0,
+        "q1": 95.0,
+        "q3": 342.0,
+        "max": 1099.0
+      },
+      "total_cycle_days_stats": {
+        "count": 9553,
+        "mean": 298.98,
+        "median": 246.0,
+        "mode": 197.0,
+        "std": 215.79,
+        "min": 0.0,
+        "q1": 131.0,
+        "q3": 444.0,
+        "max": 1181.0
+      },
+      "permitclass_counts": {
+        "Single Family/Duplex": 13523,
+        "Commercial": 3654,
+        "Multifamily": 1776,
+        "Institutional": 700,
+        "Industrial": 274,
+        "Vacant Land": 73
+      },
+      "permitclass_median_cost": {
+        "Vacant Land": 300000.0,
+        "Multifamily": 253968.0,
+        "Institutional": 250000.0,
+        "Industrial": 200000.0,
+        "Single Family/Duplex": 120000.0,
+        "Commercial": 103124.0
+      },
+      "status_top8": {
+        "Completed": 9469,
+        "Issued": 5937,
+        "Corrections Required": 1314,
+        "Expired": 1178,
+        "Application Completed": 473,
+        "Ready for Issuance": 430,
+        "Reviews In Process": 413,
+        "Withdrawn": 315
+      },
+      "permittypedesc_counts": {
+        "Addition/Alteration": 13305,
+        "New": 4061,
+        "Demolition": 1280,
+        "Not Recorded": 528,
+        "Tenant Improvement": 524,
+        "Temporary": 184,
+        "Change of Use Only - No Construction": 102,
+        "Deconstruction": 14,
+        "Relocation": 2
+      },
+      "permits_by_year": {
+        "2023": 1959,
+        "2024": 6064,
+        "2025": 6257,
+        "2026": 5720
+      },
+      "housing_units_summary": {
+        "records_with_unit_data": 12536,
+        "records_missing_unit_data": 7464,
+        "reported_net_units_total": 22175,
+        "reported_net_units_completed_permits": 5154,
+        "reported_net_units_uncompleted_permits": 17021
+      }
+    }
+  },
+  "validation": {
+    "nyc_reloaded_rows": 56525,
+    "nyc_reloaded_cols": 49,
+    "nyc_valid_reporting_periods": true,
+    "nyc_zero_negative_budgets_and_durations": true,
+    "seattle_reloaded_rows": 20000,
+    "seattle_reloaded_cols": 63,
+    "seattle_unique_permitnum": 20000,
+    "seattle_zero_negative_costs_and_all_durations": true,
+    "seattle_total_cycle_days_validated": true,
+    "seattle_was_state_missing_validated": true,
+    "all_assertions_passed": true
+  },
+  "charts": [
+    "/working_dir/c_4c751a0db828f01f/charts/fig1_missing_values_comparison.png",
+    "/working_dir/c_4c751a0db828f01f/charts/fig2_quality_issues_resolved.png",
+    "/working_dir/c_4c751a0db828f01f/charts/fig3_nyc_budget_distribution.png",
+    "/working_dir/c_4c751a0db828f01f/charts/fig4_nyc_duration_boxplot.png",
+    "/working_dir/c_4c751a0db828f01f/charts/fig5_seattle_cost_by_class.png",
+    "/working_dir/c_4c751a0db828f01f/charts/fig6_nyc_budget_by_borough.png",
+    "/working_dir/c_4c751a0db828f01f/charts/fig7_seattle_monthly_trend.png",
+    "/working_dir/c_4c751a0db828f01f/charts/fig8_seattle_durations_ecdf.png"
+  ],
+  "cleaned_files": {
+    "nyc_size_mb": 25.41,
+    "seattle_size_mb": 12.43
+  }
+}
